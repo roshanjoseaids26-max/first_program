@@ -1,0 +1,82 @@
+#include <stdio.h>
+
+struct student
+{
+    int rollno;
+    char name[50];
+    char status;
+};
+
+void main()
+{
+    struct student s[100];
+    int n, i, present = 0, absent = 0;
+    FILE *fp;
+
+    printf("===== STUDENT ATTENDANCE MANAGEMENT =====\n");
+
+    printf("Enter the number of students: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100)
+    {
+        printf("Invalid number of students!");
+        return;
+    }
+
+    fp = fopen("attendance.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("File cannot be opened!");
+        return;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter details of student %d\n", i + 1);
+
+        printf("Enter Roll Number: ");
+        scanf("%d", &s[i].rollno);
+
+        printf("Enter Name: ");
+        scanf(" %49[^\n]", s[i].name);
+
+        printf("Enter Attendance (P/A): ");
+        scanf(" %c", &s[i].status);
+
+        if (s[i].status == 'P' || s[i].status == 'p')
+            present++;
+        else if (s[i].status == 'A' || s[i].status == 'a')
+            absent++;
+        else
+        {
+            printf("Invalid attendance status!\n");
+            i--;
+            continue;
+        }
+
+        fprintf(fp, "%d %s %c\n",
+                s[i].rollno, s[i].name, s[i].status);
+    }
+
+    printf("\n===== ATTENDANCE DETAILS =====\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("\nRoll Number: %d", s[i].rollno);
+        printf("\nName: %s", s[i].name);
+        printf("\nStatus: %c\n", s[i].status);
+    }
+
+    printf("\n===== ATTENDANCE SUMMARY =====\n");
+    printf("Total Students : %d\n", n);
+    printf("Present Students: %d\n", present);
+    printf("Absent Students : %d\n", absent);
+
+    fclose(fp);
+
+    printf("\nAttendance details saved successfully!");
+    printf("\nFile closed successfully.");
+
+}
