@@ -53,5 +53,5 @@ break;
 default:
 print("invalid choice");
 }
-return 0:
-printf("Invalid choice.");
+return 0;
+
